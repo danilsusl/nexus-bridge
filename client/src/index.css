@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 226 60% 10%; /* #0A1128 */
+    --foreground: 0 0% 100%;
+
+    --card: 227 54% 15%; /* #111A3A */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 227 54% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 46 65% 52%; /* #D4AF37 */
+    --primary-foreground: 226 60% 10%;
+
+    --secondary: 227 54% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 227 54% 20%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 46 65% 52%;
+    --accent-foreground: 226 60% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 227 54% 25%;
+    --input: 227 54% 25%;
+    --ring: 46 65% 52%;
+
+    --radius: 0.75rem;
+
+    --font-sans: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB];
+  }
+}
